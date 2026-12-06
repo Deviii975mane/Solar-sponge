@@ -1,0 +1,26 @@
+Check                                                           Expected      Actual  Result
+Request share B1 (%)                                                17.2        17.2  PASS
+Request share SS1 (%)                                               28.2        28.2  PASS
+Request share SS2 (%)                                               49.0        49.0  PASS
+Hours >120% reduction SS1 vs B1 (%)                                 22.8        22.8  PASS
+Ageing reduction SS1 vs B1 (%)                                      30.0        30.0  PASS
+Forced curtailment reduction SS2 vs B1 (%)                          38.4        38.4  PASS
+Discretionary load kept B1 (%)                                      69.4        69.4  PASS
+Discretionary load kept SS1 (%)                                     73.1        73.1  PASS
+Discretionary load kept SS2 (%)                                     80.1        80.1  PASS
+Energy B1 evening (kWh/DT/day)                                     610.6       610.6  PASS
+Energy B1 solar hours (kWh/DT/day)                                 140.2       140.2  PASS
+Energy SS1 evening (kWh/DT/day)                                    595.9       595.9  PASS
+Energy SS1 solar hours (kWh/DT/day)                                152.6       152.6  PASS
+Energy SS2 evening (kWh/DT/day)                                    591.5       591.5  PASS
+Energy SS2 solar hours (kWh/DT/day)                                158.2       158.2  PASS
+Evening shift SS1 (kWh/yr/DT)                                       5355      5355.2  PASS
+Evening shift SS2 (kWh/yr/DT)                                       6991      6990.5  PASS
+Demo evening request (kW)                                          386.6       386.6  PASS
+Demo evening forced curtailment (kW)                               215.3       215.3  PASS
+Net value SS1 lean, gap 6, ctrl 2500, DT 4 lakh (Rs/DT/yr)         20231     20231.4  PASS
+
+Feeder peak, demo evening (seed 0, day 67, 17:00-23:00): B1 1,913.8 kW -> SS2 1,825.9 kW (deck: 1,910 -> 1,830 kW). Target line 1,519.6 kW.
+
+ALL PASS
+Modelled results on a synthetic feeder, not field data.

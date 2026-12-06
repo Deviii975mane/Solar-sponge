@@ -1,0 +1,1 @@
+{'events': 424, 'true_mean_kw': np.float64(38.777830188679246), 'est_mean_kw': np.float64(34.97895622868353), 'bias_kw': np.float64(-3.798873959995718), 'mae_kw': np.float64(29.56086657965699), 'mae_pct': np.float64(76.23135806161469), 'naive_mae_pct': np.float64(83.08514099224554), 'seasonal_total_err_pct': np.float64(-9.796509865332167)}
