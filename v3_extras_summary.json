@@ -1,0 +1,48 @@
+{
+  "lifeline": {
+    "B1": {
+      "events": 426,
+      "discretionary_kept_pct": 69.36636914498338,
+      "supply_per_home_kw": 0.6846440292319049,
+      "events_cap_at_lifeline_only_pct": 0.0
+    },
+    "SS1": {
+      "events": 426,
+      "discretionary_kept_pct": 73.07565085617051,
+      "supply_per_home_kw": 0.70429165665023,
+      "events_cap_at_lifeline_only_pct": 0.0
+    },
+    "SS2": {
+      "events": 426,
+      "discretionary_kept_pct": 80.0787762899192,
+      "supply_per_home_kw": 0.7414085956519826,
+      "events_cap_at_lifeline_only_pct": 0.0
+    }
+  },
+  "robustness": {
+    "enrol 40%": {
+      "SS1": 24.300278800020898,
+      "SS2": 37.995956569806744
+    },
+    "enrol 60% (base)": {
+      "SS1": 28.212469784156326,
+      "SS2": 49.019707486402666
+    },
+    "enrol 80%": {
+      "SS1": 31.906253083341767,
+      "SS2": 59.617445412045576
+    },
+    "availability 77%": {
+      "SS1": 26.968862361713537,
+      "SS2": 45.38057080898629
+    },
+    "availability 95%": {
+      "SS1": 29.203451353527676,
+      "SS2": 51.9411809445747
+    }
+  },
+  "worked_evening": {
+    "request_kw": 386.6,
+    "target_kw": 1519.6
+  }
+}
