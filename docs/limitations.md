@@ -1,7 +1,8 @@
 # Solar Sponge v3 - limitations
 
 1. **Synthetic data.** The feeder, households, devices, weather and shortfall events are all generated.
-   Nothing here is field data; results show what the design can do under stated assumptions.
+   Nothing here is field data; results show what the design can do under stated assumptions. Only the
+   forecasting module (`sim/forecasting.py`) uses measured data: PV-plant irradiance/output and state-level load.
 2. **No voltage or LT power flow.** The model works on DT kW/kVA only. Voltage drop, phase imbalance and
    LT technical losses are not modelled (the 1.6% copper-loss figure in `v3_energy.py` is a DT-level estimate).
 3. **Meter-only event verification is too noisy.** A same-DT 5-day baseline has ~146% mean absolute error
@@ -17,3 +18,8 @@
 7. **Single feeder archetype.** One mixed peri-urban feeder type; other feeder mixes would change the numbers.
 8. **Behaviour is simplified.** Pump and e-rickshaw shifting is all-or-nothing per active device; comfort,
    crop and livelihood constraints are represented only through the availability rate.
+9. **Realtime layer is a replay, not a live system.** `sim/realtime.py` produces the data stream the platform
+   would see (frames, meter readings) from the v3 model; voltage and phase currents use simple impedance and
+   lumped-line approximations, not an LT power flow.
+10. **Forecast data gaps.** Solar data covers only 34 days (pre-monsoon 2020), so P10-P90 bands are too narrow and
+    monsoon behaviour is untested; load is state level, not DT level, until Phase 1 provides DT meter history.
