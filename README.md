@@ -2,6 +2,10 @@
 
 **Move flexible village load (pumps, e-rickshaw chargers, home inverters) out of the evening peak and into solar hours, sold to the DISCOM as a verified, day-ahead flexibility offer per distribution transformer, so shortfall evenings end in trimmed load instead of blackouts.**
 
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://solarspongesapp.streamlit.app/)
+
+**Live dashboard (DISCOM Grid Saathi view): https://solarspongesapp.streamlit.app/**
+
 Prototype for the **Schneider Electric Yuva Yodha Energy Tech Hackathon - Challenge 03: Grid Reliability & Renewable Intermittency**.
 
 > ⚠️ **All results are modelled on a synthetic (representative) feeder, not field data.**
@@ -63,7 +67,7 @@ python run_all.py
 python run_all.py --skip-sim
 ```
 
-Dashboard ("DISCOM Grid Saathi view"):
+Dashboard ("DISCOM Grid Saathi view"), live at https://solarspongesapp.streamlit.app/, or locally:
 
 ```bash
 streamlit run dashboard/app.py
