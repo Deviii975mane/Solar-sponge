@@ -48,8 +48,21 @@ Indian distribution feeders now get a midday solar surplus and an evening peak (
 | Verification estimators | (a) same-DT 5-day meter baseline per event; (b) event-day DiD vs control DTs; (c) seasonal DiD of evening kWh/home with a 60-day pre-period |
 | Economics | Per DT per year, incremental to B1: shifted kWh x price gap + avoided ageing, minus controller annuity, comms, platform, O&M (and inverter battery wear) |
 
-Not modelled: voltage, LT power flow and phase imbalance (see [limitations](docs/limitations.md)).
+Not modelled in v3: voltage, LT power flow and phase imbalance (see [limitations](docs/limitations.md)); the
+realtime layer below adds approximate voltage and phase currents for operations.
 Full parameter list: [docs/assumptions.md](docs/assumptions.md).
+
+### 3a. Realtime operations, forecasting on measured data, and how it works
+
+| Added | What it does | Code / docs |
+|---|---|---|
+| **Realtime data simulator** | Replays a feeder-day at 1-minute resolution: every controller is simulated individually and sends real binary frames (24-byte telemetry, 35-byte signed schedule) over a lossy LoRa link; every DT meter reports P, Q, V, I per phase; the platform computes loading, voltage, neutral current, losses and IEC 60076-7 hot-spot temperature each minute and raises alarms. Dashboard tab **Live operations** runs it on a clock; `python sim/realtime.py` streams it as JSON lines (optionally to MQTT). | `sim/realtime.py`, `sim/telemetry.py`, `sim/grid_calcs.py` |
+| **Solar forecasting on measured data** | Day-ahead and 1-hour-ahead irradiance and PV forecasts trained and tested on 15-min measured irradiance and inverter output from two Indian PV plants. Day-ahead PV nRMSE 15.0% vs 20.1% for persistence (+25% skill). | `sim/forecasting.py`, [docs/forecasting.md](docs/forecasting.md) |
+| **Load forecasting on measured data** | Day-ahead (issued 16:00 D-1) P10/P50/P90 hourly load, trained 2017-2025 on Karnataka's measured grid load (KPTCL), tested on Jan-Aug 2026: MAPE 3.9% vs 7.0% for same-hour-last-week. | `sim/forecasting.py`, [docs/forecasting.md](docs/forecasting.md) |
+| **Controller ↔ platform communication** | Radio, gateway, network server, MQTT, DERMS (OpenADR 2.0b / IEEE 2030.5) and MDMS paths; daily message cycle; frame layouts; LoRa air-time; security; verification from telemetry. | [docs/communication.md](docs/communication.md), tab **How it works** |
+| **Loading calculations** | Top-down (DT meter) and bottom-up (load classes + telemetry) kVA loading, phase currents, neutral current, voltage, losses, IEC thermal model, 11 kV feeder current, with a worked example and an in-app calculator. | [docs/loading_calculations.md](docs/loading_calculations.md), tab **How it works** |
+
+Measured data and licences: [docs/data_sources.md](docs/data_sources.md). The feeder itself is still synthetic.
 
 ## 4. How to run
 
@@ -61,7 +74,7 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-`run_all.py` runs the five v3 scripts in order (`solar_sponge_sim_v3.py`, `v3_analysis.py`, `v3_verify_events.py`, `v3_extras.py`, `v3_energy.py`) and writes every output into `results/`. It takes about 3-4 minutes on a laptop. It then builds the average-day profiles, checks the headline numbers (`results/reproduction_check.txt`) and draws the plots (`results/plots/`). To redo only the checks and plots from the existing results:
+`run_all.py` runs the five v3 scripts in order (`solar_sponge_sim_v3.py`, `v3_analysis.py`, `v3_verify_events.py`, `v3_extras.py`, `v3_energy.py`), then `forecasting.py`, and writes every output into `results/`. It takes about 3-4 minutes on a laptop. It then builds the average-day profiles, checks the headline numbers (`results/reproduction_check.txt`) and draws the plots (`results/plots/`). To redo only the checks and plots from the existing results:
 
 ```bash
 python run_all.py --skip-sim
@@ -71,6 +84,18 @@ Dashboard ("DISCOM Grid Saathi view"), live at https://solarspongesapp.streamlit
 
 ```bash
 streamlit run dashboard/app.py
+```
+
+Realtime stream in a terminal (simulated minutes per second; add `--pv measured` for measured PV, `--mqtt host` to publish):
+
+```bash
+python sim/realtime.py --seed 0 --day 67 --start 17:00 --speed 60
+```
+
+Forecasts only (about 15 s; writes `results/forecast_*`):
+
+```bash
+python sim/forecasting.py
 ```
 
 Tests:
@@ -156,11 +181,13 @@ More: [docs/limitations.md](docs/limitations.md).
 ```
 README.md, requirements.txt, run_all.py
 sim/          the v3 model and analysis scripts (logic unchanged)
+              + realtime.py, telemetry.py, grid_calcs.py (realtime layer), forecasting.py (measured data)
+data/         measured PV-plant and Karnataka load data used by forecasting.py
 scripts/      check_reproduction.py, avg_day_profiles.py, make_plots.py
 results/      all outputs (json, csv, txt) + plots/; original_outputs/ = the files behind the submitted deck
-dashboard/    app.py (Streamlit, "DISCOM Grid Saathi view")
-docs/         assumptions.md, limitations.md, README_original.txt
-tests/        test_sanity.py (pytest)
+dashboard/    app.py (Streamlit, "DISCOM Grid Saathi view"), live_tabs.py (Live operations, Forecasting, How it works)
+docs/         assumptions.md, limitations.md, communication.md, loading_calculations.md, forecasting.md, data_sources.md
+tests/        test_sanity.py, test_realtime_forecast.py (pytest)
 ```
 
 ## Contact

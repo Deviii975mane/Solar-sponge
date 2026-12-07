@@ -1,8 +1,10 @@
 """Solar Sponge - DISCOM Grid Saathi view (Streamlit).
 
-Reads the precomputed results in results/ and, for the Day-ahead tab only, recomputes a
-single feeder-day with the unchanged v3 model in sim/.
-MODELLED RESULTS ON A SYNTHETIC FEEDER - NOT FIELD DATA.
+Reads the precomputed results in results/ and, for the Day-ahead tab, recomputes a single
+feeder-day with the unchanged v3 model in sim/. The Live operations tab replays a feeder-day
+at 1-minute resolution (sim/realtime.py); the Forecasting tab shows models trained on measured
+data (sim/forecasting.py); How it works documents communication and loading calculations.
+MODELLED RESULTS ON A SYNTHETIC FEEDER - NOT FIELD DATA (forecasts excepted, see that tab).
 
 Run locally:  streamlit run dashboard/app.py
 """
@@ -20,6 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 sys.path.insert(0, str(ROOT / "sim"))
 import solar_sponge_sim_v3 as S  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "dashboard"))
+import live_tabs as LT  # noqa: E402
 
 B1n, SS1n, SS2n, SS3n, B0n = ("B1 Existing tools (ToD + behavioural DR)", "SS1 Core: pumps + e-rickshaws",
                                "SS2 + inverter extension (shortfall days)",
@@ -124,8 +129,8 @@ st.caption("Schneider Electric Yuva Yodha Energy Tech Hackathon - Challenge 03: 
            "Renewable Intermittency. 12-DT synthetic feeder, 15-min steps, 365 days x 5 seeds.")
 st.warning(f"⚠️ {BANNER} All numbers come from the v3 simulation in this repo.")
 
-tabs = st.tabs(["Overview", "Feeder map", "Day-ahead", "Shortfall day", "Robustness", "Verification",
-                "Economics"])
+tabs = st.tabs(["Overview", "🔴 Live operations", "Forecasting (measured data)", "How it works",
+                "Feeder map", "Day-ahead", "Shortfall day", "Robustness", "Verification", "Economics"])
 
 # ---------------------------------------------------------------- overview
 with tabs[0]:
@@ -162,8 +167,16 @@ with tabs[0]:
                       for s in ("B1", "SS1", "SS2")}).T.round(1)
     st.dataframe(e, width="stretch")
 
-# ---------------------------------------------------------------- feeder map
+# ---------------------------------------------------------------- live / forecasting / how it works
 with tabs[1]:
+    LT.render_live()
+with tabs[2]:
+    LT.render_forecast()
+with tabs[3]:
+    LT.render_how()
+
+# ---------------------------------------------------------------- feeder map
+with tabs[4]:
     seed = st.selectbox("Synthetic feeder (seed)", range(5), key="map_seed")
     ft = feeder_table(seed)
     st.markdown(f"**{len(ft)} distribution transformers, {ft.homes.sum():,} homes, "
@@ -188,7 +201,7 @@ with tabs[1]:
     st.dataframe(ft.set_index("DT"), width="stretch")
 
 # ---------------------------------------------------------------- day-ahead
-with tabs[2]:
+with tabs[5]:
     c1, c2 = st.columns([1, 3])
     seed_d = c1.selectbox("Seed", range(5), key="da_seed")
     days = event_days(seed_d)
@@ -221,7 +234,7 @@ with tabs[2]:
     c2.dataframe(o.set_index("DT").round(1), width="stretch")
 
 # ---------------------------------------------------------------- shortfall day
-with tabs[3]:
+with tabs[6]:
     d = summ["demo"]
     st.subheader(f"Demo shortfall evening (seed 0, day {d['day']}): request {d['request_kw']:,.0f} kW")
     parts = [("Existing tools (ToD + behavioural DR)", d["existing_tools_kw"], C["B1"]),
@@ -256,7 +269,7 @@ with tabs[3]:
     st.caption(f"{ll['B1']['events']} shortfall events over 5 seeds. {BANNER}")
 
 # ---------------------------------------------------------------- robustness
-with tabs[4]:
+with tabs[7]:
     rob = extras["robustness"]
     m = summ["metrics"]["share_pct"]
     c1, c2 = st.columns(2)
@@ -281,7 +294,7 @@ with tabs[4]:
         f"{float(kk) * 100:.0f}% of DTs -> {vv:.1f}%" for kk, vv in dep.items()))
 
 # ---------------------------------------------------------------- verification
-with tabs[5]:
+with tabs[8]:
     st.markdown(
         "**Design:** the DISCOM pays only for verified flexibility.\n"
         "1. **Per event - controller telemetry.** Each controller logs the device's state and power; the platform "
@@ -313,7 +326,7 @@ with tabs[5]:
     st.caption(BANNER)
 
 # ---------------------------------------------------------------- economics
-with tabs[6]:
+with tabs[9]:
     st.markdown("Same formula as `sim/v3_analysis.py` (lean case): value = shifted kWh x price gap + avoided "
                 "ageing-days x DT value / (25 x 365); cost = devices x controller x CRF(10%, 10 y) + devices x "
                 "₹150 comms + ₹10,000 platform + ₹10,000 O&M (+ inverter kWh x wear for SS2). "

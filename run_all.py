@@ -25,6 +25,7 @@ STEPS = [
     ("v3_verify_events.py", "v3_verify_events_output.txt"),
     ("v3_extras.py", "v3_extras_output.txt"),    # v3_extras_summary.json, v3_worked_evening.json
     ("v3_energy.py", "v3_energy_output.txt"),    # v3_energy.json
+    ("forecasting.py", "forecast_output.txt"),   # forecast_*.csv, forecast_summary.json (measured data)
 ]
 
 

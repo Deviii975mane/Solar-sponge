@@ -1,0 +1,131 @@
+{
+  "note": "Forecasts trained and back-tested on measured public data (see module docstring).",
+  "solar_intraday_ridge_coef": {
+    "k0": 0.44859237632157833,
+    "k_l1": 0.08073514619689143,
+    "k_l2": 0.049839594995142594,
+    "k_l3": 0.07224982005744368,
+    "k_l4": -0.01825657910224163,
+    "kd_prev": 0.14266268439184643,
+    "intercept": 0.16507148595468024
+  },
+  "solar_plant1": {
+    "pv_model": {
+      "a": 1.1392903663561889,
+      "gamma_per_C": -0.003532064303870858,
+      "r2": 0.9871331897933819
+    },
+    "metrics": {
+      "ghi_day_ahead": {
+        "nmae_pct": 11.86614369197665,
+        "nrmse_pct": 15.940228606285823,
+        "bias_pct": 1.418687945543178
+      },
+      "ghi_day_ahead_persistence": {
+        "nmae_pct": 16.02507446808511,
+        "nrmse_pct": 21.753572333189766,
+        "bias_pct": 0.9600744680851067
+      },
+      "pv_day_ahead": {
+        "nmae_pct": 11.231019659210904,
+        "nrmse_pct": 15.00137087266276,
+        "bias_pct": 0.9684205421987717
+      },
+      "pv_day_ahead_persistence": {
+        "nmae_pct": 14.75144882139839,
+        "nrmse_pct": 20.06541118605156,
+        "bias_pct": 0.813602879293719
+      },
+      "pv_model_on_measured_ghi": {
+        "nmae_pct": 2.302421030296434,
+        "nrmse_pct": 3.5223143793643765,
+        "bias_pct": -0.7157492380947357
+      },
+      "ghi_intraday_1h": {
+        "nmae_pct": 11.997388436326814,
+        "nrmse_pct": 16.38606560020387,
+        "bias_pct": 0.7561665212959969
+      },
+      "ghi_intraday_1h_smart_persistence": {
+        "nmae_pct": 13.476972290302225,
+        "nrmse_pct": 18.91271680644605,
+        "bias_pct": 0.27509450271255836
+      },
+      "pv_band_p10_p90_coverage_pct": 69.8936170212766,
+      "skill_pv_da_vs_persistence_pct": 25.237660302267116,
+      "skill_ghi_1h_vs_smart_persistence_pct": 13.359535978358306,
+      "daily_energy_mape_pct": 11.695155981419294,
+      "test_days": 20
+    },
+    "train_days": 14,
+    "clear_sky_peak_w_m2": 1044.4633333333334
+  },
+  "solar_plant2": {
+    "pv_model": {
+      "a": 1.527320908873912,
+      "gamma_per_C": -0.013869456758755266,
+      "r2": 0.6131837566208498
+    },
+    "metrics": {
+      "ghi_day_ahead": {
+        "nmae_pct": 12.824373025070605,
+        "nrmse_pct": 16.88145678801278,
+        "bias_pct": 2.61519716105747
+      },
+      "ghi_day_ahead_persistence": {
+        "nmae_pct": 15.426351063829786,
+        "nrmse_pct": 21.923823154325245,
+        "bias_pct": 1.7185851063829785
+      },
+      "pv_day_ahead": {
+        "nmae_pct": 13.141474915681709,
+        "nrmse_pct": 17.54470207500896,
+        "bias_pct": 0.2842002576772483
+      },
+      "pv_day_ahead_persistence": {
+        "nmae_pct": 16.235821645760222,
+        "nrmse_pct": 23.081255799919813,
+        "bias_pct": 1.0866035786779547
+      },
+      "pv_model_on_measured_ghi": {
+        "nmae_pct": 8.71035569968261,
+        "nrmse_pct": 13.582777835665194,
+        "bias_pct": -3.0857972335626185
+      },
+      "ghi_intraday_1h": {
+        "nmae_pct": 11.446659905146554,
+        "nrmse_pct": 15.842875110150638,
+        "bias_pct": 0.32872754213766614
+      },
+      "ghi_intraday_1h_smart_persistence": {
+        "nmae_pct": 12.458752591373663,
+        "nrmse_pct": 17.845418083878027,
+        "bias_pct": -0.41459625235828573
+      },
+      "pv_band_p10_p90_coverage_pct": 53.08510638297872,
+      "skill_pv_da_vs_persistence_pct": 23.987229173770032,
+      "skill_ghi_1h_vs_smart_persistence_pct": 11.221608618609691,
+      "daily_energy_mape_pct": 13.112664483269329,
+      "test_days": 20
+    },
+    "train_days": 14,
+    "clear_sky_peak_w_m2": 973.7416666666667
+  },
+  "load_kptcl": {
+    "metrics": {
+      "mape_p50_pct": 3.8802494098996236,
+      "mape_seasonal_naive_pct": 7.027389561236247,
+      "mape_persistence_d2_pct": 6.385079524391641,
+      "rmse_p50_mw": 640.8477258608273,
+      "daily_peak_mape_pct": 3.4189640948390068,
+      "evening_18_22_mape_pct": 3.680263654149308,
+      "band_p10_p90_coverage_pct": 72.76561558545893,
+      "test_hours": 4979,
+      "test_from": "2026-01-01 00:00:00",
+      "test_to": "2026-08-20 00:00:00"
+    },
+    "train_hours": 72785,
+    "train_from": "2017-01-01",
+    "model": "HistGradientBoosting, quantile loss (P10/P90), absolute loss (P50)"
+  }
+}
