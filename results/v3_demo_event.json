@@ -1,0 +1,16 @@
+{
+  "day": 67,
+  "request_kw": 386.5756585698339,
+  "existing_tools_kw": 68.15286000082409,
+  "ss_p50_kw": 104.39999999999999,
+  "ss_p90_kw": 86.575,
+  "ss_true_kw": 103.0990476190476,
+  "ss_pumps_erick_true_kw": 38.29904761904761,
+  "ss_inverter_true_kw": 64.8,
+  "total_delivered_kw": 171.2519076198717,
+  "stressed_dt_kva": 100,
+  "stressed_dt_peak_b1_pct": 152.2496378020751,
+  "stressed_dt_peak_ss_pct": 145.5507411626043,
+  "rostered_without_never_zero": true,
+  "forced_curtailment_kw": 215.32375094996218
+}
